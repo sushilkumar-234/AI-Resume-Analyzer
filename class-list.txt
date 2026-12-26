@@ -1,0 +1,146 @@
+ai-recommendation
+app
+auth-brand
+auth-card
+auth-icon
+auth-section
+auth-submit
+auth-subtitle
+auth-switch
+browse-btn
+career-dashboard
+career-dashboard-grid
+career-dashboard-header
+career-heading
+career-insights
+career-intelligence
+career-ring
+career-ring-inner
+career-score-panel
+cta-glow
+dashboard
+dashboard results-page
+dashboard-grid
+dashboard-heading
+dashboard-tag
+empty-state
+experience-level
+eyebrow
+feature-card
+feature-grid
+feature-icon
+features
+features-subtitle
+final-cta
+footer
+footer-brand
+footer-logo-icon
+form-group
+global-message
+growth-card
+growth-grid
+growth-number
+growth-section
+growth-subtitle
+growth-symbol
+helper-text
+hero
+hero-badge
+hero-buttons
+hero-content
+hero-trust
+hero-visual
+how-card
+how-grid
+how-section
+insight-bar
+insight-icon
+insight-row
+live-indicator
+login-btn
+logo
+logo-document
+logo-icon
+logo-sparkle
+logout-btn
+mobile-menu-btn
+navbar
+nav-home
+outline-btn
+panel
+panel analysis-panel
+panel history-panel
+panel roadmap-panel
+panel upload-panel
+panel-heading
+panel-label
+preview-body
+preview-bottom
+preview-card
+preview-dots
+preview-header
+preview-metric
+preview-progress
+preview-score
+preview-score-circle
+preview-status
+preview-title
+primary-btn
+primary-btn full-btn
+priority-tag
+progress-fill
+progress-track
+project-task
+result-grid
+result-hero panel
+result-list
+result-list negative-list
+result-list positive-list
+result-summary
+resume-file-icon
+resume-info
+resume-item
+resume-list
+roadmap-content
+roadmap-item
+roadmap-list
+roadmap-number
+roadmap-title
+scanner-avatar
+scanner-check
+scanner-content
+scanner-doc-top
+scanner-document
+scanner-floating-card
+scanner-laser
+scanner-line medium
+scanner-line short
+scanner-line wide
+scanner-points
+scanner-section
+scanner-section-label
+scanner-skills
+scanner-visual
+score-circle
+score-label
+score-row
+secondary-btn
+signup-btn
+small-action
+small-action analyze-small
+stat-card
+stat-icon blue
+stat-icon green
+stat-icon purple
+stats-grid
+sub-heading
+tag
+tag missing-tag
+tag-list
+upload-area
+visual-glow
+welcome-user
+why-grid
+why-heading
+why-item
+why-section

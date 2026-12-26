@@ -1,0 +1,45 @@
+﻿node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.bak
+*.log
+coverage/
+.DS_Store
+.vscode/
+.idea/
+uploads/
+
+ai-resume-analyzer/
+
+# Backup files
+*.bak
+*.backup
+*.backup*
+*.before-*
+*.current-backup
+*.auth-backup
+*.emergency-backup
+*.jobmatch-backup
+*.login-backup*
+*.readability-backup
+*.scroll-backup
+*.score-backup
+*.heading-backup
+*.interaction-backup
+*.universal-animation-backup
+
+# Local test resumes
+server/test-resume.*
+
+# Exclude all backup files
+*.bak
+*.backup*
+*.before-*
+*-backup*
+*.current-backup
+
+# Exclude local test resumes
+server/test-resume.*

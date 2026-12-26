@@ -1,0 +1,484 @@
+﻿/* ===== PREMIUM RESUME AI CYBER UI ===== */
+
+:root {
+  color-scheme: dark;
+  --cy-cyan: #00eaff;
+  --cy-blue: #258bff;
+  --cy-purple: #9b5cff;
+  --cy-panel: rgba(5, 15, 34, .82);
+  --cy-border: rgba(0, 220, 255, .32);
+}
+
+html, body, #root {
+  min-height: 100%;
+  background: #030817 !important;
+}
+
+body {
+  color: #e9f7ff !important;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(0, 234, 255, .14), transparent 38%),
+    radial-gradient(ellipse at 85% 80%, rgba(130, 60, 255, .16), transparent 42%),
+    linear-gradient(135deg, #030817, #07152b 48%, #030817);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .20;
+  background-image:
+    linear-gradient(rgba(0, 220, 255, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 220, 255, .13) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: cyberGridMove 22s linear infinite;
+}
+
+#root {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+#root::before, #root::after {
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.app {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* 3D circuit canvas */
+.app > .circuit3d-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.app > .circuit3d-layer canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.app > :not(.circuit3d-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass panels and dashboard cards */
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="upload"],
+  [class*="result"],
+  [class*="score"],
+  [class*="dashboard"],
+  [class*="section"],
+  [class*="preview"],
+  [class*="modal"],
+  [class*="auth"]
+) {
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="upload"],
+  [class*="result"],
+  [class*="score"],
+  [class*="preview"],
+  [class*="auth"]
+) {
+  border-color: rgba(0, 220, 255, .24) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 220, 255, .035),
+    0 12px 42px rgba(0, 0, 0, .27),
+    inset 0 1px rgba(255, 255, 255, .045);
+}
+
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="upload"],
+  [class*="result"],
+  [class*="score"],
+  [class*="preview"]
+) {
+  background-color: rgba(5, 17, 38, .78) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="upload"],
+  [class*="result"],
+  [class*="score"]
+):hover {
+  border-color: rgba(0, 234, 255, .72) !important;
+  box-shadow:
+    0 0 22px rgba(0, 234, 255, .13),
+    0 16px 48px rgba(0, 0, 0, .35),
+    inset 0 0 24px rgba(0, 234, 255, .035);
+  transform: translateY(-4px);
+}
+
+/* Animated headings */
+h1, h2, h3 {
+  color: #f1faff;
+  text-shadow: 0 0 22px rgba(0, 210, 255, .13);
+}
+
+h1 {
+  animation: cyberTitleIn .8s ease both;
+}
+
+/* Buttons */
+button, [role="button"] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease,
+    filter .25s ease !important;
+}
+
+button:hover, [role="button"]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow:
+    0 0 18px rgba(0, 225, 255, .25),
+    0 7px 24px rgba(0, 0, 0, .25);
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -70%;
+  width: 45%;
+  height: 300%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.23), transparent);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+button:hover::after {
+  left: 140%;
+}
+
+/* Form controls */
+input, textarea, select {
+  color: #effaff !important;
+  background: rgba(3, 13, 30, .86) !important;
+  border-color: rgba(0, 220, 255, .28) !important;
+  transition: border-color .25s ease, box-shadow .25s ease !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--cy-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 234, 255, .11),
+              0 0 22px rgba(0, 234, 255, .12) !important;
+}
+
+/* Upload area */
+:where([class*="upload"], [class*="dropzone"]) {
+  position: relative;
+  border-style: dashed !important;
+  border-width: 1px !important;
+  border-color: rgba(0, 234, 255, .58) !important;
+  animation: cyberUploadPulse 3s ease-in-out infinite;
+}
+
+/* Score and status glow */
+:where([class*="score"], [class*="percentage"], [class*="progress"]) {
+  filter: drop-shadow(0 0 9px rgba(0, 225, 255, .16));
+}
+
+/* Navigation */
+nav, header, [class*="navbar"], [class*="header"] {
+  border-color: rgba(0, 220, 255, .17) !important;
+}
+
+/* Links */
+a {
+  transition: color .2s ease, text-shadow .2s ease;
+}
+a:hover {
+  color: var(--cy-cyan) !important;
+  text-shadow: 0 0 12px rgba(0, 234, 255, .45);
+}
+
+/* Entrance animation */
+@keyframes cyberTitleIn {
+  from { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes cyberGridMove {
+  from { background-position: 0 0; }
+  to { background-position: 48px 48px; }
+}
+
+@keyframes cyberUploadPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 234, 255, .07), inset 0 0 12px rgba(0, 234, 255, .025); }
+  50% { box-shadow: 0 0 25px rgba(0, 234, 255, .19), inset 0 0 20px rgba(0, 234, 255, .07); }
+}
+
+@media (max-width: 768px) {
+  body::after { background-size: 34px 34px; }
+  :where([class*="card"], [class*="panel"]):hover {
+    transform: none;
+  }
+}
+
+/* ===== FINAL TOP-LEVEL 3D CIRCUIT RENDER FIX ===== */
+html, body, #root {
+  min-height: 100%;
+  background: #020817 !important;
+}
+
+#root {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+#root::before,
+#root::after {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+.app {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 100vh !important;
+  background: transparent !important;
+}
+
+.app > .circuit3d-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+.app > .circuit3d-layer canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.app > :not(.circuit3d-layer) {
+  position: relative !important;
+  z-index: 2 !important;
+}
+/* ===== END RENDER FIX ===== */
+
+.live-circuit-scene { z-index: 0 !important; }
+.app { position: relative !important; isolation: isolate !important; background: transparent !important; }
+.app > :not(.live-circuit-scene) { position: relative; z-index: 2; }
+
+/* ===== CIRCUIT BEHIND ALL FRONTEND CONTENT ===== */
+
+.app {
+  position: relative !important;
+  isolation: isolate !important;
+  background: transparent !important;
+}
+
+/* Circuit stays behind text and cards */
+.app > .live-circuit-scene,
+.app > .circuit3d-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: -1 !important;
+  opacity: .58 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+/* Keep interface readable */
+.app > :not(.live-circuit-scene):not(.circuit3d-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transparent surfaces reveal the animated circuit */
+.app [class*="card"],
+.app [class*="panel"],
+.app [class*="upload"],
+.app [class*="result"],
+.app [class*="score"],
+.app [class*="section"] {
+  background-color: rgba(4, 13, 31, .70) !important;
+  backdrop-filter: blur(7px) !important;
+  -webkit-backdrop-filter: blur(7px) !important;
+}
+
+/* Animated circuit remains visible through the interface */
+.live-circuit-scene .live-circuit-grid {
+  opacity: .30 !important;
+}
+
+.live-circuit-scene .live-circuit-board {
+  opacity: .85 !important;
+}
+
+.live-circuit-scene .circuit-vignette {
+  opacity: .35 !important;
+}
+
+
+/* ===== HIGH ENERGY MOVING CIRCUIT BACKGROUND ===== */
+
+.live-circuit-scene {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Moving electric motherboard */
+.live-circuit-board {
+  opacity: 1 !important;
+  animation: motherboardDrift 7s ease-in-out infinite alternate !important;
+  transform-origin: center center;
+}
+
+/* Bright moving electricity */
+.live-circuit-board .electric-flow {
+  stroke: #c8ffff !important;
+  stroke-width: 4 !important;
+  stroke-dasharray: 2 17 !important;
+  filter: url(#electricGlow) drop-shadow(0 0 7px #00eaff);
+  animation: electricRush .65s linear infinite !important;
+}
+
+/* Strong glowing circuit tracks */
+.live-circuit-board svg g > path:nth-child(1) {
+  stroke: #00cfff !important;
+  stroke-width: 7 !important;
+  opacity: .38 !important;
+  filter: drop-shadow(0 0 9px #00dfff);
+}
+
+.live-circuit-board svg g > path:nth-child(2) {
+  stroke-width: 2.8 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 5px #00eaff);
+}
+
+/* Nodes pulse */
+.live-circuit-board .circuit-node {
+  animation: nodeElectricPulse .8s ease-in-out infinite alternate !important;
+}
+
+/* Particles drift */
+.live-circuit-board .circuit-particle {
+  animation: particleDrift 3s ease-in-out infinite alternate !important;
+}
+
+/* Additional moving light beams behind the interface */
+.live-circuit-scene::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0,235,255,.20), transparent 18%),
+    radial-gradient(ellipse at 75% 65%, rgba(145,60,255,.19), transparent 20%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,120,255,.10), transparent 30%);
+  animation: energyFieldMove 9s ease-in-out infinite alternate;
+}
+
+.live-circuit-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .30;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(0,234,255,.12) 45%,
+    transparent 53%,
+    rgba(145,60,255,.10) 72%,
+    transparent 82%
+  );
+  background-size: 220% 220%;
+  animation: energySweep 4s linear infinite;
+}
+
+/* UI remains above the moving background */
+.app > :not(.live-circuit-scene):not(.circuit3d-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes electricRush {
+  to { stroke-dashoffset: -76; }
+}
+
+@keyframes nodeElectricPulse {
+  from { opacity: .4; transform: scale(.75); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes particleDrift {
+  from { transform: translate(0, 0); opacity: .2; }
+  to { transform: translate(18px, -24px); opacity: 1; }
+}
+
+@keyframes motherboardDrift {
+  from { transform: rotateX(10deg) rotateY(-9deg) scale(1.03) translate(-12px, 5px); }
+  to { transform: rotateX(18deg) rotateY(9deg) scale(1.13) translate(15px, -12px); }
+}
+
+@keyframes energyFieldMove {
+  from { transform: translate(-5%, -3%) rotate(-8deg) scale(.9); }
+  to { transform: translate(7%, 5%) rotate(12deg) scale(1.15); }
+}
+
+@keyframes energySweep {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 100%; }
+}
+

@@ -1,0 +1,16 @@
+{
+  "name": "ai-resume-analyzer",
+  "version": "1.0.0",
+  "description": "An AI-powered MERN platform that analyzes resumes against job descriptions,\r calculates a transparent ATS-style match score, detects skill gaps, and\r generates personalized learning roadmaps.",
+  "main": "postcss.config.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
