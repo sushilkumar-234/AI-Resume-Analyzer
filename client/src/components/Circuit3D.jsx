@@ -117,31 +117,13 @@ export default function Circuit3D() {
     );
     core.add(inner);
 
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
     let frame;
     let running = true;
-
-    const onPointerMove = (event) => {
-      targetX = (event.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (event.clientY / window.innerHeight - 0.5) * 2;
-    };
-
-    window.addEventListener("pointermove", onPointerMove);
 
     const animate = () => {
       if (!running) return;
       frame = requestAnimationFrame(animate);
 
-      currentX += (targetX - currentX) * 0.045;
-      currentY += (targetY - currentY) * 0.045;
-
-      world.rotation.y = currentX * 0.16;
-      world.rotation.x = -currentY * 0.12;
-      world.position.x = currentX * 1.1;
-      world.position.y = -currentY * 0.7;
 
       core.rotation.x += 0.002;
       core.rotation.y += 0.004;
@@ -165,7 +147,6 @@ export default function Circuit3D() {
     return () => {
       running = false;
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", resize);
       renderer.dispose();
       scene.traverse((object) => {
@@ -182,3 +163,4 @@ export default function Circuit3D() {
 
   return <div ref={mountRef} className="circuit3d-layer" aria-hidden="true" />;
 }
+

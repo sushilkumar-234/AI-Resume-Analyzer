@@ -4,14 +4,16 @@ export default function MouseFollow3D() {
   useEffect(() => {
     const cardSelector =
       "[class*='card' i], [class*='panel' i], [class*='widget' i], " +
-      "[class*='stat' i], [class*='feature' i], [class*='tile' i], " +
-      "[class*='login' i], [class*='auth' i], form";
+      "[class*='stat' i], [class*='feature' i], [class*='tile' i], form";
 
     const parentSelector =
       "main, section, article, aside, nav, " +
       "[class*='dashboard' i], [class*='container' i], " +
       "[class*='wrapper' i], [class*='content' i], " +
       "[class*='sidebar' i], [class*='section' i]";
+
+    const isDashboard = () =>
+      Boolean(document.querySelector(".dashboard"));
 
     let active = new Set();
     let frame = 0;
@@ -26,6 +28,13 @@ export default function MouseFollow3D() {
 
     const update = () => {
       frame = 0;
+
+      if (isDashboard()) {
+        active.forEach(reset);
+        active.clear();
+        return;
+      }
+
       const next = new Set();
 
       if (px >= 0) {
@@ -34,6 +43,7 @@ export default function MouseFollow3D() {
           let depth = 0;
 
           while (el && el !== document.body && depth < 8) {
+            if (el.matches?.("button.login-btn, button.signup-btn, .login-btn, .signup-btn")) break;
             if (el.matches?.(cardSelector + "," + parentSelector)) {
               const r = el.getBoundingClientRect();
               if (r.width > 100 && r.height > 55) next.add(el);
@@ -93,3 +103,6 @@ export default function MouseFollow3D() {
 
   return null;
 }
+
+
+

@@ -8641,3 +8641,64 @@ html body #root .app .auth-section .auth-card {
   justify-content: center !important;
 }
 
+
+
+
+
+/* ===== ANIMATION MODE: KEEP TEXT CRISP ===== */
+html body.ui-animation-mode .app .scrollfx-card,
+html body.ui-animation-mode .app .scrollfx-section,
+html body.ui-animation-mode .app .rai-reveal {
+  filter: none !important;
+  -webkit-filter: none !important;
+  scale: 1 !important;
+}
+
+html body.ui-animation-mode .app .scrollfx-card *,
+html body.ui-animation-mode .app .scrollfx-section *,
+html body.ui-animation-mode .app .rai-reveal * {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+/* ===== END TEXT CLARITY FIX ===== */
+
+
+
+/* ===== AUTH BUTTON HOVER CRISP FIX ===== */
+html body #root .app > nav.navbar .nav-actions :is(.login-btn, .signup-btn):hover {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+html body #root .app > nav.navbar .nav-actions :is(.login-btn, .signup-btn):hover * {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+/* ===== END AUTH BUTTON HOVER CRISP FIX ===== */
+
+/* ===== DISABLE LOGIN / GET STARTED HOVER IN ANIMATION MODE ===== */
+body.ui-animation-mode #root .app .navbar .nav-actions .login-btn,
+body.ui-animation-mode #root .app .navbar .nav-actions .signup-btn {
+  transition: none !important;
+}
+
+body.ui-animation-mode #root .app .navbar .nav-actions .login-btn:hover,
+body.ui-animation-mode #root .app .navbar .nav-actions .signup-btn:hover {
+  transform: none !important;
+  translate: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+body.ui-animation-mode #root .app .navbar .nav-actions .login-btn:hover *,
+body.ui-animation-mode #root .app .navbar .nav-actions .signup-btn:hover * {
+  filter: none !important;
+  -webkit-filter: none !important;
+  animation: none !important;
+}
+/* ===== END LOGIN / GET STARTED HOVER FIX ===== */
+
