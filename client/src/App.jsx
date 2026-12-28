@@ -51,7 +51,7 @@ import {
 
 import "./App.css";
 
-const API_URL = "/api/v1";
+const API_URL = import.meta.env.VITE_API_URL || "/api/v1";
 
 const api = axios.create({
   baseURL: API_URL
@@ -94,7 +94,7 @@ function AnimatedNumber({ value = 0, suffix = "" }) {
   return <>{displayValue}{suffix}</>;
 }
 function App() {
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState("landing");
 const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("user")) || null;
@@ -267,6 +267,15 @@ const [user, setUser] = useState(() => {
     setPage("home");
 
     notify("You have logged out successfully.");
+  };
+
+  // HOME: logout and return to public landing page
+  const handleHome = () => {
+    if (user) {
+      handleLogout();
+    } else {
+      navigate("landing");
+    }
   };
 
   // FORGOT PASSWORD - SEND OTP
@@ -778,14 +787,14 @@ const [user, setUser] = useState(() => {
               <>
                 Already have an account?
 
-                <button onClick={() => navigate("login")}>
+                <button onClick={() => navigate("home")}>
                   Login
                 </button>
               </>
             )}
 
             {isForgot && (
-              <button onClick={() => navigate("login")}>
+              <button onClick={() => navigate("home")}>
                 Back to Login
               </button>
             )}
@@ -797,7 +806,7 @@ const [user, setUser] = useState(() => {
             )}
 
             {isReset && (
-              <button onClick={() => navigate("login")}>
+              <button onClick={() => navigate("home")}>
                 Back to Login
               </button>
             )}
@@ -1086,7 +1095,7 @@ const [user, setUser] = useState(() => {
 
             <button
               className="primary-btn"
-              onClick={() => navigate("home")}
+              onClick={handleHome}
             >
               Go to Dashboard
             </button>
@@ -1145,7 +1154,7 @@ const [user, setUser] = useState(() => {
 
           <button
             className="outline-btn"
-            onClick={() => navigate("home")}
+            onClick={handleHome}
           >
             <LayoutDashboard size={17} />
             Dashboard
@@ -1568,7 +1577,7 @@ const [user, setUser] = useState(() => {
 
         <button
           className="primary-btn"
-          onClick={() => navigate("home")}
+          onClick={handleHome}
         >
           <LayoutDashboard size={18} />
           Back to Dashboard
@@ -1617,7 +1626,7 @@ const [user, setUser] = useState(() => {
             {user && (
               <button
                 className="primary-btn"
-                onClick={() => navigate("home")}
+                onClick={handleHome}
               >
                 Open Dashboard
                 <ArrowRight size={19} />
@@ -2029,50 +2038,13 @@ const [user, setUser] = useState(() => {
       <MouseFollow3D />
       <SectionAnimations />
       <AnimationMode />
-    {analysisLoading && (
-      <div className="analysis-overlay" role="status" aria-live="polite">
-        <div className="analysis-progress-card">
-          <div className="analysis-orbit">
-            <Sparkles size={34} />
-          </div>
-          <span className="analysis-kicker">RESUME AI INTELLIGENCE</span>
-          <h2>Analyzing Your Resume</h2>
-          <p className="analysis-main-message">
-            Our AI is reviewing your professional profile.
-          </p>
-          <div className="analysis-live-status">
-            <span className="analysis-pulse"></span>
-            {analysisElapsed < 8
-              ? "Reading your resume and extracting information..."
-              : analysisElapsed < 20
-                ? "Evaluating skills and experience..."
-                : analysisElapsed < 40
-                  ? "Checking ATS compatibility and career alignment..."
-                  : "Preparing your personalized recommendations..."}
-          </div>
-          <div className="analysis-progress-track">
-            <div className="analysis-progress-indeterminate"></div>
-          </div>
-          <div className="analysis-timer">
-            <span>TIME ELAPSED</span>
-            <strong>
-              {String(Math.floor(analysisElapsed / 60)).padStart(2, "0")}:
-              {String(analysisElapsed % 60).padStart(2, "0")}
-            </strong>
-          </div>
-          <p className="analysis-wait-note">
-            Please keep this page open while your report is being prepared.
-          </p>
-        </div>
-      </div>
-    )}
+    
 
-      {/* NAVBAR */}
       <nav className="navbar">
 
         <div
           className="logo"
-          onClick={() => navigate("home")}
+          onClick={handleHome}
         >
           <div className="logo-icon">
   <FileText className="logo-document" size={26} />
@@ -2094,7 +2066,7 @@ const [user, setUser] = useState(() => {
 
           <button
             className="nav-home nav-home-primary"
-            onClick={() => navigate("landing")}
+            onClick={handleHome}
           >
             <House size={17} strokeWidth={2.3} />
             <span>Home</span>
@@ -2104,7 +2076,7 @@ const [user, setUser] = useState(() => {
             <>
               <button
                 className="nav-home"
-                onClick={() => navigate("login")}
+                onClick={() => navigate("home")}
               >
                 <LayoutDashboard size={16} />
                 Dashboard
@@ -2152,6 +2124,49 @@ const [user, setUser] = useState(() => {
         </div>
 
       </nav>
+
+      {analysisLoading && (
+        <main className="analysis-screen" role="status" aria-live="polite">
+<div className="analysis-overlay" role="status" aria-live="polite">
+        <div className="analysis-progress-card">
+          <div className="analysis-orbit">
+            <Sparkles size={34} />
+          </div>
+          <span className="analysis-kicker">RESUME AI INTELLIGENCE</span>
+          <h2>Analyzing Your Resume</h2>
+          <p className="analysis-main-message">
+            Our AI is reviewing your professional profile.
+          </p>
+          <div className="analysis-live-status">
+            <span className="analysis-pulse"></span>
+            {analysisElapsed < 8
+              ? "Reading your resume and extracting information..."
+              : analysisElapsed < 20
+                ? "Evaluating skills and experience..."
+                : analysisElapsed < 40
+                  ? "Checking ATS compatibility and career alignment..."
+                  : "Preparing your personalized recommendations..."}
+          </div>
+          <div className="analysis-progress-track">
+            <div className="analysis-progress-indeterminate"></div>
+          </div>
+          <div className="analysis-timer">
+            <span>TIME ELAPSED</span>
+            <strong>
+              {String(Math.floor(analysisElapsed / 60)).padStart(2, "0")}:
+              {String(analysisElapsed % 60).padStart(2, "0")}
+            </strong>
+          </div>
+          <p className="analysis-wait-note">
+            Please keep this page open while your report is being prepared.
+          </p>
+        </div>
+      </div>
+        </main>
+      )}
+
+{!analysisLoading && (
+      <>
 
       <main>
 
@@ -2203,12 +2218,25 @@ const [user, setUser] = useState(() => {
         </span>
 
       </footer>
+      </>
+      )}
 
     </div>
   );
 }
 
 export default App;
+
+
+
+
+
+
+
+
+
+
+
 
 
 

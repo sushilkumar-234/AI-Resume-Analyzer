@@ -8621,6 +8621,7 @@ html body #root .app .auth-section .auth-card {
 }
 
 
+
 /* FIX: SHOW / HIDE BUTTON VERTICAL CENTER */
 .auth-card .password-input-wrap {
   position: relative !important;
@@ -8701,4 +8702,207 @@ body.ui-animation-mode #root .app .navbar .nav-actions .signup-btn:hover * {
   animation: none !important;
 }
 /* ===== END LOGIN / GET STARTED HOVER FIX ===== */
+
+
+/* ANALYSIS MODE: hide dashboard behind the process screen */
+.analysis-overlay {
+  background: #070c1c !important;
+  backdrop-filter: none !important;
+}
+
+/* FINAL ANALYSIS SCREEN POSITION */
+.analysis-overlay {
+  position: fixed !important;
+  top: 76px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 900 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 24px !important;
+  background: #070c1c !important;
+  backdrop-filter: none !important;
+}
+
+.analysis-progress-card {
+  width: min(100%, 490px) !important;
+  margin: auto !important;
+  position: relative !important;
+  transform: none !important;
+}
+
+/* ANALYSIS OVERLAY - FINAL VISIBILITY FIX */
+.analysis-overlay {
+  position: fixed !important;
+  top: 82px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 1001 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 24px !important;
+  background: #070c1c !important;
+  backdrop-filter: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.analysis-progress-card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: min(100%, 490px) !important;
+  margin: auto !important;
+  transform: none !important;
+}
+
+/* RESUME ANALYSIS SCREEN - FINAL LAYER FIX */
+html body #root .app > .analysis-overlay {
+  position: fixed !important;
+  top: 76px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 10000 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 24px !important;
+  margin: 0 !important;
+  background: #070c1c !important;
+  backdrop-filter: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html body #root .app > .analysis-overlay .analysis-progress-card {
+  display: block !important;
+  position: relative !important;
+  width: min(100%, 490px) !important;
+  margin: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  html body #root .app > .analysis-overlay {
+    top: 68px !important;
+    padding: 16px !important;
+  }
+}
+
+
+/* ===== DEFINITIVE RESUME ANALYSIS VISIBILITY FIX ===== */
+
+/* Keep navbar visible above the analysis screen */
+html body.ui-animation-mode #root .app > nav.navbar,
+html body #root .app > nav.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 20000 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: flex !important;
+}
+
+/* Analysis screen below navbar */
+html body.ui-animation-mode #root .app > .analysis-overlay,
+html body #root .app > .analysis-overlay {
+  position: fixed !important;
+  inset: 76px 0 0 0 !important;
+  z-index: 15000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 24px !important;
+  background: #070c1c !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow-y: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Force process card and its contents to render */
+html body #root .app > .analysis-overlay .analysis-progress-card {
+  display: block !important;
+  position: relative !important;
+  width: min(100%, 490px) !important;
+  height: auto !important;
+  margin: auto !important;
+  padding: 38px 30px !important;
+  background: linear-gradient(145deg, #17223b, #101729) !important;
+  color: #ffffff !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html body #root .app > .analysis-overlay .analysis-progress-card * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  html body #root .app > .analysis-overlay {
+    inset: 68px 0 0 0 !important;
+    padding: 16px !important;
+  }
+}
+
+/* ===== END ANALYSIS VISIBILITY FIX ===== */
+
+
+/* STRUCTURAL ANALYSIS SCREEN FIX */
+html body #root .app {
+  overflow: visible !important;
+}
+
+html body #root .app > .analysis-screen {
+  display: grid !important;
+  position: relative !important;
+  inset: auto !important;
+  z-index: 10 !important;
+  width: 100% !important;
+  min-height: calc(100vh - 76px) !important;
+  place-items: center !important;
+  padding: 30px 20px !important;
+  margin: 0 !important;
+  background: #070c1c !important;
+}
+
+html body #root .app > .analysis-screen .analysis-progress-card {
+  display: block !important;
+  position: relative !important;
+  width: min(100%, 490px) !important;
+  margin: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 760px) {
+  html body #root .app > .analysis-screen {
+    min-height: calc(100vh - 72px) !important;
+    padding: 20px 14px !important;
+  }
+}
+/* END STRUCTURAL ANALYSIS SCREEN FIX */
 
