@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   font-family: 'Inter', sans-serif;
@@ -3470,7 +3470,7 @@ footer a:hover {
 
 
 /* ============================================
-   RESUMEAI 2.0 — FUTURISTIC LANDING EXPERIENCE
+   RESUMEAI 2.0 â€” FUTURISTIC LANDING EXPERIENCE
 ============================================ */
 
 .hero {
@@ -3730,7 +3730,7 @@ footer a:hover {
   color: #67e8f9 !important;
 }
 
-/* FEATURES — PREMIUM CARD EXPERIENCE */
+/* FEATURES â€” PREMIUM CARD EXPERIENCE */
 
 .features {
   position: relative !important;
@@ -5895,13 +5895,32 @@ footer a:hover {
     font-size: 22px !important;
   }
 
-  .app > .navbar .nav-actions {
+.app > .navbar .mobile-menu-btn {
+    display: none !important;
+  }
+
+  html body #root .app > nav.navbar .nav-actions {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    padding: 0 !important;
+    gap: 4px !important;
+    background: transparent !important;
+    border: 0 !important;
     z-index: 10001 !important;
   }
 
-  .app > .navbar .nav-actions button {
-    width: 100%;
-    justify-content: flex-start;
+.app > .navbar .nav-actions button {
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 7px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
   }
 
   .app > .navbar .welcome-user {
@@ -6119,9 +6138,10 @@ html body #root .app > nav.navbar .nav-actions .nav-home:hover svg {
 }
 
 @media (max-width:768px) {
-  html body #root .app > nav.navbar .nav-actions .nav-home {
-    width: 100% !important;
-    justify-content: flex-start !important;
+html body #root .app > nav.navbar .nav-actions .nav-home {
+    width: auto !important;
+    justify-content: center !important;
+    padding: 7px 8px !important;
   }
 }
 
@@ -8905,4 +8925,5 @@ html body #root .app > .analysis-screen .analysis-progress-card {
   }
 }
 /* END STRUCTURAL ANALYSIS SCREEN FIX */
+
 
