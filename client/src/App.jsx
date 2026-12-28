@@ -1,4 +1,4 @@
-﻿import AnimationMode from "./components/AnimationMode.jsx";
+import AnimationMode from "./components/AnimationMode.jsx";
 import Circuit3D from "./components/Circuit3D.jsx";
 import MouseFollow3D from "./components/MouseFollow3D.jsx";
 import SectionAnimations from "./components/SectionAnimations.jsx";
@@ -51,7 +51,7 @@ import {
 
 import "./App.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "/api/v1";
+const API_URL = import.meta.env.VITE_API_URL || "https://ai-resume-analyzer-api-tksx.onrender.com/api/v1";
 
 const api = axios.create({
   baseURL: API_URL
@@ -1034,7 +1034,7 @@ const [user, setUser] = useState(() => {
 
                   <p>
                     {formatDate(resume.createdAt)}
-                    {" Ã¢â‚¬Â¢ "}
+                    {" â€¢ "}
                     {resume.fileSize
                       ? `${(resume.fileSize / 1024).toFixed(1)} KB`
                       : "Resume"}
@@ -2214,7 +2214,7 @@ const [user, setUser] = useState(() => {
         </p>
 
         <span>
-          © 2026 ResumeAI. Built with Sushil Singh.
+          � 2026 ResumeAI. Built with Sushil Singh.
         </span>
 
       </footer>
