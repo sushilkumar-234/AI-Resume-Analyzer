@@ -8956,7 +8956,7 @@ html body #root .app > .analysis-screen .analysis-progress-card {
   html body #root .app > nav.navbar > .nav-actions {
     display: grid !important;
     position: static !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     width: 100% !important;
     flex: 1 1 100% !important;
     gap: 8px !important;
@@ -8978,6 +8978,16 @@ html body #root .app > .analysis-screen .analysis-progress-card {
     font-size: 12px !important;
     white-space: normal !important;
     text-align: center !important;
+  }
+
+  html body #root .app > nav.navbar .nav-actions .mode-icon-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+    flex-shrink: 0 !important;
   }
 
   html body #root .app > nav.navbar .welcome-user {
