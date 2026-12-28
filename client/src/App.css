@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   font-family: 'Inter', sans-serif;
@@ -3470,7 +3470,7 @@ footer a:hover {
 
 
 /* ============================================
-   RESUMEAI 2.0 â€” FUTURISTIC LANDING EXPERIENCE
+   RESUMEAI 2.0 — FUTURISTIC LANDING EXPERIENCE
 ============================================ */
 
 .hero {
@@ -3730,7 +3730,7 @@ footer a:hover {
   color: #67e8f9 !important;
 }
 
-/* FEATURES â€” PREMIUM CARD EXPERIENCE */
+/* FEATURES — PREMIUM CARD EXPERIENCE */
 
 .features {
   position: relative !important;
@@ -8927,3 +8927,64 @@ html body #root .app > .analysis-screen .analysis-progress-card {
 /* END STRUCTURAL ANALYSIS SCREEN FIX */
 
 
+
+/* FINAL MOBILE NAVBAR LAYOUT */
+@media (max-width: 768px) {
+  html body #root .app > nav.navbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 12px 12px !important;
+    gap: 12px !important;
+  }
+
+  html body #root .app > nav.navbar > .logo {
+    display: flex !important;
+    flex: 1 1 100% !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body #root .app > nav.navbar > .mobile-menu-btn {
+    display: none !important;
+  }
+
+  html body #root .app > nav.navbar > .nav-actions {
+    display: grid !important;
+    position: static !important;
+    order: 3 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body #root .app > nav.navbar > .nav-actions button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 4px !important;
+    font-size: 12px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  html body #root .app > nav.navbar .welcome-user {
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+  }
+}
